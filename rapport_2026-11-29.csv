@@ -1,0 +1,8 @@
+perimetre,controle,valeur,limite,utilisation,statut
+DK_1,Position nette (MW),45,50.0,0.9,ORANGE
+FI,Position nette (MW),-5,25.0,0.2,VERT
+NO_1,Position nette (MW),60,,,SANS LIMITE
+NO_2,Position nette (MW),10,40.0,0.25,VERT
+SE_3,Position nette (MW),15,40.0,0.375,VERT
+SE_4,Position nette (MW),-35,30.0,1.1666666666666667,ROUGE
+BOOK,VaR 95 % 1 jour (EUR),464604,550000.0,0.844733708367317,ORANGE
