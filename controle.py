@@ -3,7 +3,9 @@ import yaml
 
 
 def statut(utilisation, seuil_orange):
-    if utilisation > 1:
+    if pd.isna(utilisation):
+        return "SANS LIMITE"
+    elif utilisation > 1:
         return "ROUGE"
     elif utilisation >= seuil_orange:
         return "ORANGE"
