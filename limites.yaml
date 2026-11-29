@@ -1,0 +1,8 @@
+seuil_orange: 0.8
+
+limites_position_mw:
+  DK_1: 50
+  SE_3: 40
+  SE_4: 30
+  NO_2: 40
+  FI: 25
