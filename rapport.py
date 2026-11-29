@@ -1,4 +1,5 @@
 import logging
+import sys
 from datetime import date
 
 import pandas as pd
@@ -46,3 +47,11 @@ for perimetre, ligne in rapport.iterrows():
         logging.error(f"{perimetre} - {ligne['controle']} : {ligne['statut']}")
     elif ligne["statut"] == "ORANGE":
         logging.warning(f"{perimetre} - {ligne['controle']} : {ligne['utilisation']:.0%} de la limite")
+
+# 5. Code de sortie : 1 s'il y a une alerte grave
+nb_alertes_graves = rapport["statut"].isin(["ROUGE", "SANS LIMITE"]).sum()
+if nb_alertes_graves > 0:
+    logging.error(f"{nb_alertes_graves} alerte(s) grave(s) : intervention requise")
+    sys.exit(1)
+
+logging.info("Aucune alerte grave")

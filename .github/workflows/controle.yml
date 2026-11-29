@@ -1,0 +1,35 @@
+name: Controle de risque quotidien
+
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 6 * * 1-5"
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Installer les bibliotheques
+        run: pip install -r requirements.txt
+
+      - name: Lancer les tests
+        run: pytest
+
+      - name: Produire le rapport de risque
+        run: python rapport.py
+
+      - name: Conserver le rapport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-de-risque
+          path: rapport_*.csv
