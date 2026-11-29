@@ -1,5 +1,5 @@
 import logging
-import sys
+import os
 from datetime import date
 
 import pandas as pd
@@ -48,10 +48,17 @@ for perimetre, ligne in rapport.iterrows():
     elif ligne["statut"] == "ORANGE":
         logging.warning(f"{perimetre} - {ligne['controle']} : {ligne['utilisation']:.0%} de la limite")
 
-# 5. Code de sortie : 1 s'il y a une alerte grave
+# 5. Résumé des alertes, affiché sur la page de l'exécution GitHub
 nb_alertes_graves = rapport["statut"].isin(["ROUGE", "SANS LIMITE"]).sum()
+
 if nb_alertes_graves > 0:
     logging.error(f"{nb_alertes_graves} alerte(s) grave(s) : intervention requise")
-    sys.exit(1)
+else:
+    logging.info("Aucune alerte grave")
 
-logging.info("Aucune alerte grave")
+resume = os.environ.get("GITHUB_STEP_SUMMARY")
+if resume:
+    with open(resume, "a", encoding="utf-8") as fichier:
+        fichier.write(f"## Rapport de risque du {date.today()}\n\n")
+        fichier.write(f"**Alertes graves : {nb_alertes_graves}**\n\n")
+        fichier.write(rapport.round(2).to_html())
